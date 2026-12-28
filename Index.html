@@ -1,1 +1,98 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year 2027 - Aman Gaur</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;text-align:center;color:white;font-family:Arial,sans-serif;background:linear-gradient(140deg,#09051d,#29104c,#09051d);overflow-x:hidden}
+header{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px;position:relative}
+h1{font-size:clamp(40px,10vw,65px);color:#ffe29a;text-shadow:0 0 25px orange;margin:15px}
+h2{color:#ffdf91}
+.photo{width:220px;height:220px;border-radius:50%;object-fit:cover;border:5px solid gold;box-shadow:0 0 35px orange}
+p{font-size:19px;line-height:1.8}
+button{padding:13px 22px;border:0;border-radius:30px;background:gold;color:#25103a;font-size:16px;font-weight:bold}
+#music{position:fixed;top:15px;right:12px;z-index:5}
+section{padding:70px 20px;min-height:50vh}
+.card{max-width:700px;margin:auto;padding:25px;border:1px solid gold;border-radius:22px;background:#ffffff12}
+footer{padding:25px;color:#ffe2a0}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:0}
+header,section,footer{position:relative;z-index:1}
+#curtain{position:fixed;inset:0;z-index:10;display:flex;pointer-events:none;animation:fade 2.5s forwards}
+#curtain:before,#curtain:after{content:"";width:50%;background:linear-gradient(90deg,#65072e,#b51e51,#65072e)}
+@keyframes fade{0%,50%{opacity:1}100%{opacity:0;visibility:hidden}}
+.scroll{position:absolute;bottom:25px;color:gold;animation:up 1s infinite}
+@keyframes up{50%{transform:translateY(10px)}}
+</style>
+</head>
+<body>
+<div id="curtain"></div>
+<canvas id="fireworks"></canvas>
+<audio id="song" loop src="Abhi Toh Party Shuru Hui Hai_320(KoshalWorld.Com).mp3"></audio>
+<button id="music">♫ संगीत चालू करें</button>
+
+<header>
+<h1>अमन गौड़</h1>
+<h2>WELCOME 2027 ✨</h2>
+<img class="photo" src="photo.png" alt="Aman Gaur">
+<p>आप सभी को नववर्ष 2027 की हार्दिक शुभकामनाएँ।<br>
+नया साल आपके जीवन में खुशियाँ, सफलता और प्यार लेकर आए।</p>
+<h2>🎉 Happy New Year 🎉</h2>
+<div class="scroll">नीचे स्क्रॉल करें ↓</div>
+</header>
+
+<section>
+<div class="card">
+<h1>Happy New Year 2027</h1>
+<p>नई उम्मीदें, नए सपने और नई शुरुआत।<br>
+आपका हर दिन खुशियों से रोशन रहे।</p>
+<h2>नववर्ष मंगलमय हो ❤️</h2>
+</div>
+</section>
+
+<footer>
+नगर पंचायत उरुवा बाजार, गोरखपुर, उत्तर प्रदेश<br>
+created by Aman Gaur
+</footer>
+
+<script>
+const song=document.getElementById("song");
+const btn=document.getElementById("music");
+btn.onclick=async()=>{
+ if(song.paused){
+  try{await song.play();btn.textContent="♫ संगीत बंद करें"}
+  catch(e){btn.textContent="दोबारा संगीत चालू करें"}
+ }else{song.pause();btn.textContent="♫ संगीत चालू करें"}
+};
+
+const c=document.getElementById("fireworks");
+const ctx=c.getContext("2d");
+let particles=[];
+function resize(){c.width=innerWidth;c.height=innerHeight}
+resize();onresize=resize;
+function burst(){
+ let x=Math.random()*c.width,y=Math.random()*c.height*.65;
+ for(let i=0;i<45;i++){
+  let a=Math.PI*2*i/45,s=Math.random()*3+1;
+  particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65});
+ }
+}
+setInterval(burst,800);
+function draw(){
+ ctx.clearRect(0,0,c.width,c.height);
+ particles=particles.filter(p=>p.life>0);
+ particles.forEach(p=>{
+  p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;
+  ctx.globalAlpha=p.life/65;
+  ctx.fillStyle=["gold","#ff65a3","#65eaff","white"][p.life%4];
+  ctx.fillRect(p.x,p.y,3,3);
+ });
+ ctx.globalAlpha=1;requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
+
