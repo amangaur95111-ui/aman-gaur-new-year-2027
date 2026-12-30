@@ -140,7 +140,7 @@ function startParty(){
     document.getElementById('musicBtn').textContent='⏸ Pause Music';
   }).catch(()=>{});
 }
-function toggleMusic(){
+setTimeout(startParty,6000);\nwindow.addEventListener("scroll",()=>{\n  document.body.classList.toggle("scrolled",window.scrollY>80);\n},{passive:true});\n\nfunction toggleMusic(){
   const song=document.getElementById('song');
   const btn=document.getElementById('musicBtn');
   if(song.paused){
