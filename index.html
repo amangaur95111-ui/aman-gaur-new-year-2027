@@ -87,7 +87,7 @@ body.scrolled #scrollHint{opacity:0}
   <div style="font-size:55px">🎉✨🎊</div>
   <h2>Happy New Year 2027</h2>
   <p>एक नई शुरुआत, नई उम्मीदों के साथ...</p>
-  <button type="button">खोलें 🎁</button>
+  <button type="button" onclick="startParty()">खोलें 🎁</button>
 </div>
 
 <div id="curtain">
@@ -125,7 +125,8 @@ body.scrolled #scrollHint{opacity:0}
 </main>
 
 <footer>
-  📍 नगर पंचायत उरुवा बाजार, गोरखपुर, उत्तर प्रदेश<br>\n  <span class="phone">संपर्क: 9511176045</span><br>
+  📍 नगर पंचायत उरुवा बाजार, गोरखपुर, उत्तर प्रदेश<br>
+  <span class="phone">संपर्क: 9511176045</span><br>
   <span style="color:#ffd76a">created by Aman Gaur</span><br>
   ❤️ आपका नया साल मंगलमय हो ❤️
 </footer>
@@ -140,7 +141,12 @@ function startParty(){
     document.getElementById('musicBtn').textContent='⏸ Pause Music';
   }).catch(()=>{});
 }
-setTimeout(startParty,6000);\nwindow.addEventListener("scroll",()=>{\n  document.body.classList.toggle("scrolled",window.scrollY>80);\n},{passive:true});\n\nfunction toggleMusic(){
+setTimeout(startParty,6000);
+window.addEventListener("scroll",()=>{
+  document.body.classList.toggle("scrolled",window.scrollY>80);
+},{passive:true});
+
+function toggleMusic(){
   const song=document.getElementById('song');
   const btn=document.getElementById('musicBtn');
   if(song.paused){
